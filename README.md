@@ -1,92 +1,93 @@
-# MaleReproductiveDigitalTwin · 男性生殖系统数字孪生
+# Male Reproductive Digital Twin
 
-一个在浏览器中运行的交互式解剖教学项目。你可以从全身视角定位睾丸，逐层放大到曲细精管和单个生殖细胞，也可以沿精子输送路径观察不同位置的梗阻如何改变演示结果。
+**English** | [简体中文](./README.zh-CN.md)
 
-项目采用通用人体参考模型和程序绘制的组织、细胞示意图。这里的“数字孪生”指可交互的多尺度解剖模型。应用没有接入患者数据，不用于个人诊断、手术操作指导或取精成功率预测。
+Explore male reproductive anatomy in a browser, from the position of the testes in the body to the development of a single germ cell. Follow the path sperm take through the reproductive tract, then compare how different obstructions affect transport in four simulated scenarios.
 
-![男性生殖系统总览，左侧为全身定位，中间为器官模型，右侧为解剖结构列表](./Screenshots/Screenshot1.png)
+![Anatomy overview with a full-body reference, a labeled 3D model and a panel for toggling structures](./Screenshots/Screenshot1.png)
 
-## 快速运行
+**Educational scope.** The digital twin combines a reference anatomy model with illustrations of tissues and cells generated in code. It uses no patient data. It is intended for teaching and cannot guide surgery, diagnose an individual or predict sperm retrieval success.
 
-使用 Node.js 24 和 npm，以及支持 WebGL 2 的现代浏览器。以下命令从本 README 所在目录执行。
+## Quick start
+
+Use Node.js 24, npm and a modern browser with WebGL 2 support. Run these commands from the repository root.
 
 ```bash
-cd MaleReproductiveDigitalTwin
 npm install
 npm run dev
 ```
 
-打开终端打印的地址，通常是 [http://127.0.0.1:5173/](http://127.0.0.1:5173/)。按 `Ctrl+C` 停止开发服务器。
+Open the URL printed in the terminal, usually [http://127.0.0.1:5173/](http://127.0.0.1:5173/). Press `Ctrl+C` to stop the server.
 
-模型和旁白随项目提供。正常运行无需数据库、独立后端或 OpenAI API 密钥。已有离线构建时，也可以直接用浏览器打开 `MaleReproductiveDigitalTwin/dist-offline/index.html`。
+The repository includes the models and recorded narration. You can run the app without a database, a separate backend or an OpenAI API key. If you already have an offline build, open `dist-offline/index.html` directly in your browser.
 
-## 从器官到单细胞
+## From organs to a single cell
 
-在首页切换前面观、后面观和侧面观，通过右侧列表显示或隐藏结构。沿画面下方的放大入口依次进入以下三个层级，点击顶部路径可返回上一级。
+On the home screen, switch between front, back and side views. Use the anatomy panel on the right to show or hide individual structures. The zoom button below the model takes you through three more levels. Use the breadcrumb trail at the top to return to an earlier view.
 
-| 1 · 睾丸纵切面 | 2 · 曲细精管横切面 | 3 · 单细胞发育 |
+| 1 · Testis in longitudinal section | 2 · Seminiferous tubule in cross section | 3 · Single-cell development |
 | --- | --- | --- |
-| [![睾丸纵切面及附睾等结构](./Screenshots/Screenshot2.png)](./Screenshots/Screenshot2.png) | [![曲细精管管壁与管腔周围的细胞分布](./Screenshots/Screenshot3.png)](./Screenshots/Screenshot3.png) | [![单细胞发育阶段及播放控件](./Screenshots/Screenshot4.png)](./Screenshots/Screenshot4.png) |
-| 对照睾丸小叶、睾丸网和附睾的位置。 | 从基底膜向管腔观察不同阶段的生殖细胞。 | 播放、暂停或逐阶段查看细胞形态变化。 |
+| [![Testis and epididymis](./Screenshots/Screenshot2.png)](./Screenshots/Screenshot2.png) | [![Cells lining a seminiferous tubule](./Screenshots/Screenshot3.png)](./Screenshots/Screenshot3.png) | [![Cell development and playback controls](./Screenshots/Screenshot4.png)](./Screenshots/Screenshot4.png) |
+| Locate the testicular lobules, rete testis and epididymis. | Trace the different stages of germ cell development from the basement membrane toward the lumen. | Play, pause or step through changes in cell shape. |
 
-## 专题演示
+## Guided demonstrations
 
-从顶部 **演示** 菜单进入。首次使用可先播放“精子发育演示”，再选择“梗阻性无精症”，比较同一运输阶段在不同情景下的变化。
+Open **Demos** in the top navigation. Start with **Sperm development**, then open **Obstructive azoospermia** to compare the same stage of transport across scenarios.
 
-| 入口 | 观察重点 |
+| Demo | What to look for |
 | --- | --- |
-| 精子发育演示 | 连续观看从器官定位到细胞发育的过程，配合字幕和步骤进度理解尺度变化。 |
-| 梗阻性无精症 | 在正常通畅、单侧堵塞、双侧堵塞和双侧中断之间切换，对照精子运输、腺液汇入和模拟检查结果。 |
-| 睾丸穿刺取精（TESA） | 通过分步动画观察穿刺取样的位置和过程。 |
-| 显微睾丸取精（micro-TESE） | 观察组织暴露、显微视野下辨认曲细精管和取样的示意过程。 |
+| Sperm development | Follow the transition from whole organs to developing cells with captions and a progress indicator. |
+| Obstructive azoospermia | Compare normal transport, unilateral blockage, bilateral blockage and bilateral interruption. Watch how sperm and glandular fluids move and compare the simulated test results. |
+| Testicular sperm aspiration (TESA) | See where the needle enters the illustrated testis and how the sample is collected. |
+| Microsurgical sperm retrieval (micro-TESE) | Follow the illustrated sequence from tissue exposure to the identification and sampling of seminiferous tubules under magnification. |
 
-界面和字幕支持简体中文、繁体中文、英语、法语和德语。简繁中文共用普通话旁白。每种配音语言包含 7 条 MP3，共 28 条。浏览器会在允许本地存储时记住语言选择。
+The interface and captions support English, French, German, Simplified Chinese and Traditional Chinese. Both Chinese options use the same Mandarin narration. The project includes seven MP3 tracks per spoken language, 28 in total. The browser remembers your language choice when local storage is available.
 
-## 测试、构建与部署
+## Testing, builds and deployment
 
-以下命令均在 `MaleReproductiveDigitalTwin/` 中执行。
+Run each command from the repository root.
 
-| 命令 | 用途 |
+| Command | Result |
 | --- | --- |
-| `npm test` | 执行类型检查和生产构建，检查模型、音频、语言切换及模拟播放交互。 |
-| `npm run build` | 生成静态站点。将整个 `dist/` 目录的内容上传到静态服务器，保留 `audio/` 下的语言子目录。 |
-| `npm run build:offline` | 把脚本、样式、模型和旁白打包到 `dist-offline/index.html`，并检查内嵌资源。可单独复制此文件离线演示。 |
+| `npm test` | Type-checks the code, builds the site and verifies models, audio, language switching and simulated playback controls. |
+| `npm run build` | Creates a static site. Deploy the entire contents of `dist/`, preserving the language folders under `audio/`. |
+| `npm run build:offline` | Embeds scripts, styles, models and narration in `dist-offline/index.html` and checks the embedded assets. Copy this single file to present offline. |
 
-自动化测试通过模拟控件检查交互逻辑。发布前建议在目标浏览器中检查三维渲染、标签遮挡和旁白同步。如果在线版有画面但没有声音，先检查部署时是否遗漏了 `dist/audio/`。
+The tests simulate user interactions. Before publishing, check 3D rendering, label placement and narration timing in your target browser. If the deployed site displays correctly but has no sound, check that the deployment includes `dist/audio/`.
 
-### 可选：更新旁白
+### Optional narration updates
 
-只有重新合成语音时才需要 FFmpeg 和 `OPENAI_API_KEY`。密钥可通过环境变量或应用目录下的本地 `.env` 提供，请勿提交或部署该文件。合成会向 OpenAI 发送旁白文本和朗读指令，可能产生费用。
+Regenerating narration requires FFmpeg and an `OPENAI_API_KEY` environment variable. You can also set the key in a local `.env` file at the repository root. Keep that file out of Git and deployment packages. Synthesis sends narration text and delivery instructions to OpenAI and may incur charges.
 
-- `npm run tts:zh -- generate` 生成中文发育与梗阻演示旁白，再用 `npm run tts:zh -- install` 安装。
-- `npm run tts:all` 批量更新上述演示的英语、法语和德语旁白。
-- `npm run tts:retrieval` 更新两种取精演示的四语旁白，并运行测试和离线构建。
+- Run `npm run tts:zh -- generate` and then `npm run tts:zh -- install` to generate and install Mandarin tracks for the development and obstruction demos.
+- Run `npm run tts:all` to update the English, French and German tracks for those demos.
+- Run `npm run tts:retrieval` to update both retrieval demos in all four spoken languages, run the tests and build the offline version.
 
-## 技术栈与代码位置
+## Technology and source files
 
-下表路径相对于 [MaleReproductiveDigitalTwin](./MaleReproductiveDigitalTwin/)。
+All paths are relative to the repository root.
 
-| 模块 | 技术与职责 | 主要文件 |
+| Area | Implementation | Main files |
 | --- | --- | --- |
-| 界面与交互 | TypeScript 5.9.3、HTML5、CSS，管理视角、层级和播放状态 | `index.html`、`src/main.ts`、`src/style.css` |
-| 三维解剖 | Three.js 0.187.0、WebGL，加载网格并处理结构选择和可见性 | `src/atlas.ts`、`src/skin.ts`、`src/model.ts`、`src/layers.ts` |
-| 组织与专题动画 | Canvas、SVG 和程序化几何，绘制截面、细胞及取精场景 | `src/tubule.ts`、`src/cell.ts`、`src/development.ts`、`src/obstruction.ts`、`src/tesa.ts`、`src/microTese.ts` |
-| 多语言与音频 | localStorage 保存语言偏好，HTMLAudioElement 播放由 OpenAI TTS 和 FFmpeg 制作的 MP3 | `src/i18n.ts`、`src/messages.ts`、`src/narration.ts`、`src/audio/`、`scripts/` |
-| 构建与验证 | Node.js、npm、Vite 7.3.1、Node.js 断言 | `vite.config.js`、`check.mjs`、`check-flow.mjs` |
+| Interface | TypeScript 5.9.3, HTML5 and CSS manage view selection, zoom levels and playback. | `index.html`, `src/main.ts`, `src/style.css` |
+| 3D anatomy | Three.js 0.187.0 and WebGL render anatomical meshes and support selection and visibility controls. | `src/atlas.ts`, `src/skin.ts`, `src/model.ts`, `src/layers.ts` |
+| Illustrations and animation | Canvas, SVG and procedural geometry depict tissue sections, cells and retrieval scenes. | `src/tubule.ts`, `src/cell.ts`, `src/development.ts`, `src/obstruction.ts`, `src/tesa.ts`, `src/microTese.ts` |
+| Languages and audio | localStorage saves language preferences. HTMLAudioElement plays MP3 tracks produced with OpenAI TTS and FFmpeg. | `src/i18n.ts`, `src/messages.ts`, `src/narration.ts`, `src/audio/`, `scripts/` |
+| Build and verification | Node.js, npm, Vite 7.3.1 and Node.js assertions | `vite.config.js`, `check.mjs`, `check-flow.mjs` |
 
-## 参考文献、数据与授权
+## References, data and licensing
 
-### 三维模型与原始数据
+### Anatomical models and source data
 
-1. Mitsuhashi N, et al. [BodyParts3D: 3D structure database for anatomical concepts](https://doi.org/10.1093/nar/gkn613). *Nucleic Acids Research*, 2009. 介绍项目所用解剖数据库。
-2. The Database Center for Life Science. [BodyParts3D 数据档案](https://doi.org/10.18908/lsdba.nbdc00837-000)。器官网格采用 3.0 版男性参考模型，全身体表来自 FMA7163。
-3. Kevin Mattheus Moerman. [BodyParts3D 3.0 二进制 STL 转换数据（项目采用的版本）](https://github.com/Kevin-Mattheus-Moerman/BodyParts3D/tree/2c83c698788cff57f6317bddcf712e7acfbea7d8/assets/BodyParts3D_data/stl)。项目对网格进行了坐标转换、裁切、平滑、简化和教学着色。
+1. Mitsuhashi N, et al. [BodyParts3D: 3D structure database for anatomical concepts](https://doi.org/10.1093/nar/gkn613). *Nucleic Acids Research*, 2009. Describes the anatomical database used in this project.
+2. The Database Center for Life Science. [BodyParts3D data archive](https://doi.org/10.18908/lsdba.nbdc00837-000). Organ meshes come from the version 3.0 male reference model. The full-body surface comes from FMA7163.
+3. Kevin Mattheus Moerman. [BodyParts3D 3.0 binary STL conversion](https://github.com/Kevin-Mattheus-Moerman/BodyParts3D/tree/2c83c698788cff57f6317bddcf712e7acfbea7d8/assets/BodyParts3D_data/stl). The project adapts these meshes through coordinate transformations, cropping, smoothing, simplification and illustrative coloring.
 
-BodyParts3D © The Database Center for Life Science。改编网格沿用 [CC BY-SA 2.1 Japan](https://creativecommons.org/licenses/by-sa/2.1/jp/) 许可。该许可说明针对模型数据。外部包膜、射精管、尿道球腺及放大的组织和细胞为程序绘制的教学示意。具体处理方式与署名见 [ATTRIBUTION.md](./MaleReproductiveDigitalTwin/ATTRIBUTION.md)。
+BodyParts3D © The Database Center for Life Science. The adapted meshes retain the [CC BY-SA 2.1 Japan](https://creativecommons.org/licenses/by-sa/2.1/jp/) license. This license applies to the model data. The app generates the external coverings, ejaculatory ducts, bulbourethral glands and magnified tissue and cell illustrations in code. See [ATTRIBUTION.md](./ATTRIBUTION.md) for credits and details of the adaptations.
 
-### 梗阻演示引用的医学资料
+### Medical references linked in the obstruction demo
 
-- European Association of Urology. [Male Infertility](https://uroweb.org/guidelines/sexual-and-reproductive-health/chapter/male-infertility)，收录于 *EAU Guidelines on Sexual and Reproductive Health*。用于延伸阅读男性不育评估及无精症分类。
-- Cleveland Clinic. [Vasectomy](https://my.clevelandclinic.org/health/procedures/4423-vasectomy)。对应演示中的双侧输精管中断情景。
+- European Association of Urology. [Male Infertility](https://uroweb.org/guidelines/sexual-and-reproductive-health/chapter/male-infertility), in *EAU Guidelines on Sexual and Reproductive Health*. Background on male infertility evaluation and the classification of azoospermia.
+- Cleveland Clinic. [Vasectomy](https://my.clevelandclinic.org/health/procedures/4423-vasectomy). Background for the bilateral interruption scenario.
 
-以上医学资料是项目界面列出的阅读来源。动画时长、细胞形态变化和模拟检查结果均为教学表达，未使用患者队列进行校准。
+Animation timing, changes in cell shape and simulated test results are teaching illustrations. They have not been calibrated against a patient cohort.
