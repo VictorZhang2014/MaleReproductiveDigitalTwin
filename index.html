@@ -1,0 +1,73 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>MaleReproductiveDigitalTwin · 男性生殖系统</title></head>
+<body><header><svg width="35" height="38" viewBox="0 0 36 40" fill="none" stroke-width="3.5" stroke-linecap="round"><path stroke="#388bff" d="M5 6C5 23 31 16 31 34M6 4h24M6 36h24"/><path stroke="#0052cc" d="M31 6C31 23 5 16 5 34M12 10h12M12 30h12"/></svg><div id="brand">MaleReproductiveDigitalTwin</div><span>生殖系统数字孪生</span><div id="primary" role="navigation" aria-label="主菜单"><button id="home" class="active">首页</button><button id="examples" aria-expanded="false" aria-controls="choices">演示 ⌄</button><div id="choices" hidden><button id="oaLink">梗阻性无精症</button><button id="developmentLink">精子发育演示</button><button id="tesaLink">睾丸穿刺取精</button><button id="microTeseLink">显微睾丸取精</button></div><button id="aboutLink" aria-controls="about">关于</button></div><div class="grow"></div><button id="full" title="全屏" aria-label="全屏"></button>
+<select id="language" aria-label="网站语言" title="网站语言">
+<option lang="en" value="en">English</option>
+<option lang="zh-CN" value="zh">简体中文</option>
+<option lang="fr" value="fr">Français</option>
+<option lang="de" value="de">Deutsch</option>
+<option lang="zh-Hant" value="zh-Hant">繁體中文</option>
+</select></header>
+<div id="tesa" hidden></div><main><section><div id="heading"><div id="trail" aria-label="当前位置"><button id="back" title="返回上一级">← 返回</button><button id="root">器官总览</button><button id="testis">睾丸</button><button id="tubule">曲细精管</button><span>单细胞</span></div><h1>男性生殖系统</h1><div id="note" hidden>发育阶段示意 · 非实时追踪</div></div>
+<div id="space"><canvas></canvas><svg id="lines"></svg><div id="labels"></div></div>
+<div id="locator"><canvas id="fullbody" aria-label="男性全身体表，拖动同步旋转"></canvas><div id="region"></div></div>
+<button id="anatomyOutline" aria-pressed="true">全身参照</button><nav id="views"><button data-angle="0">后面观</button><button data-angle="180">前面观</button><button data-angle="90">侧面观</button></nav>
+<button id="enter"></button><div id="tools"></div><div class="captions" id="cellCaptions" hidden aria-live="polite" aria-atomic="true"><div id="cellLine"></div><div id="cellProgress"></div></div></section>
+<aside><div id="options">
+<div id="timeline" hidden>
+<div class="cellhead"><strong id="stageName"></strong><span id="phaseNo"></span></div>
+<div id="genetics"></div>
+<p id="process"></p>
+<input id="time" type="range" min="0" max="6" step=".001" value="0" aria-label="细胞发育进度">
+<div class="cellbar"><button id="backStep" title="上一阶段">‹</button><button id="run">播放</button><button id="forwardStep" title="下一阶段">›</button><button id="speed" title="更改播放速度">1×</button></div>
+</div><div id="routeMap" hidden>
+<svg viewBox="0 0 142 154" aria-label="睾丸到附睾尾的运输位置示意">
+<ellipse cx="57" cy="80" rx="45" ry="59" fill="#f3d9d3" stroke="#bc827a" stroke-width="3"/>
+<path d="M19 48L85 74L24 118 M42 25L85 74L55 138 M13 82L85 74L78 132" fill="none" stroke="#fff9ee" stroke-width="2"/>
+<path d="M79 44Q94 72 80 103" fill="none" stroke="#ae655f" stroke-width="6" stroke-linecap="round"/>
+<path d="M86 134 Q128 151 130 104 L130 11" fill="none" stroke="#c68774" stroke-width="5"/>
+<path d="M59 16 C96 6 115 42 113 81 Q113 118 86 134" stroke="#bd8063" stroke-width="16" fill="none" stroke-linecap="round"/>
+<path d="M59 16 C96 6 115 42 113 81 Q113 118 86 134" stroke="#e8b99a" stroke-width="13" stroke-dasharray="2 2" fill="none"/>
+<g fill="none" stroke="#c78e79" stroke-width="2"><path d="M81 55Q68 35 64 21 M85 54Q82 33 73 21 M88 52Q92 37 84 23"/></g>
+<path id="travel" fill="none" stroke="#0c66e4" stroke-width="2.6" stroke-linecap="round" pathLength="1"/>
+<circle id="pin" r="5" fill="#0c66e4" stroke="white" stroke-width="2"/>
+</svg><div><span>当前位置</span><strong id="locationName"></strong><p id="routeInfo"></p></div>
+</div></div><div id="shell"><span>外生殖器</span><button>透视</button><button>实体</button><button>隐藏</button></div>
+<div id="journey" hidden><span>精子通路</span><button id="play" title="自动播放">▶</button><button id="prev" aria-label="上一步">‹</button><button id="next">开始追踪</button><button id="end" title="退出追踪">×</button></div>
+</div><div class="panel"><div class="bar">解剖结构<small>14</small><div class="grow"></div><button id="show">全部显示</button></div><div id="list"></div></div><article hidden></article></aside></main>
+<div id="oa" hidden></div>
+<div id="about" role="main" aria-labelledby="aboutTitle" hidden>
+ <div class="aboutContent">
+  <h1 id="aboutTitle" tabindex="-1">关于本项目</h1>
+  <p>从全身定位到单个细胞，交互探索男性生殖系统，了解精子的发育与运输过程。</p>
+  <div class="aboutBlock">
+   <h2>基本功能</h2>
+   <ul>
+    <li>旋转、缩放或单独查看器官，调节透明度，逐层进入睾丸、曲细精管和细胞。</li>
+    <li>沿时间轴观察精子发育，结合字幕和多语言旁白跟随演示。</li>
+    <li><strong>专题演示</strong> · <span>梗阻性无精症</span> · <span>睾丸穿刺取精</span> · <span>显微睾丸取精</span></li>
+   </ul>
+  </div>
+  <div class="aboutBlock">
+   <h2>3D 模型来源</h2>
+   <p>器官取自 BodyParts3D 3.0 男性参考模型，经过裁切、平滑、坐标转换与教学着色。阴囊、阴茎外鞘、射精管、尿道球腺及放大后的组织和细胞为示意。非个体扫描或诊断依据。</p>
+   <p>全身体表取自 FMA7163。改编网格沿用原许可。</p>
+   <p>BodyParts3D © The Database Center for Life Science · <a href="https://creativecommons.org/licenses/by-sa/2.1/jp/" target="_blank" rel="noopener">CC BY-SA 2.1 Japan</a></p>
+   <div class="sources">
+    <a href="https://doi.org/10.18908/lsdba.nbdc00837-000" target="_blank" rel="noopener">数据档案</a>
+    <a href="https://github.com/Kevin-Mattheus-Moerman/BodyParts3D/tree/2c83c698788cff57f6317bddcf712e7acfbea7d8/assets/BodyParts3D_data/stl" target="_blank" rel="noopener">STL · Kevin Mattheus Moerman</a>
+    <a href="https://doi.org/10.1093/nar/gkn613" target="_blank" rel="noopener">原始论文</a>
+   </div>
+  </div>
+  <div class="aboutBlock">
+   <h2>技术栈</h2>
+   <dl>
+    <dt>界面开发</dt><dd>TypeScript · HTML5 · CSS</dd>
+    <dt>三维渲染</dt><dd>Three.js · WebGL · Canvas</dd>
+    <dt>二维图形</dt><dd>SVG</dd>
+    <dt>旁白制作与播放</dt><dd>OpenAI TTS · MP3 · HTMLAudioElement</dd>
+    <dt>开发与构建</dt><dd>Node.js · npm · Vite</dd>
+   </dl>
+  </div>
+ </div>
+</div>
+<script type="module" src="/src/main.ts"></script></body></html>
